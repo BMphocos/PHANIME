@@ -1,0 +1,104 @@
+.navbar{
+    width: 100%;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    position: fixed;
+    font-size: 14px;
+    color: #8b8888e7;
+    background-image: -moz-linear-gradient(180deg,rgba(0,0,0,0.8) 10%,transparent 100%);
+    z-index: 1;
+
+}
+.navbar-left{
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+.navbar-left img{
+    width: 90px;
+}
+.navbar-left ul{
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+.navbar-left ul li{
+    cursor: pointer;
+    transition: 0.3s;
+}
+.navbar-left ul li:first-child{
+    color:rgba(27, 27, 27, 0.808);
+    font-weight: 600;
+}
+.navbar-left ul li a{
+    text-decoration: none;
+    color: inherit;
+}
+.navbar-left ul li:hover{
+    color: rgba(27, 27, 27, 0.808);
+    font-weight: 600;
+}
+.navbar-right{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.navbar-right .profile{
+    border-radius: 4px;
+    width: 60px;
+    cursor: pointer;
+}
+.navbar-right .icons{
+    font-size: 20px;
+    cursor: pointer;
+}
+.navbar-profile{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    position: relative;
+}
+.navbar .dropdown{
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: max-content;
+    background: #191919;
+    padding: 15px 20px;
+    border-radius: 2px;
+    text-decoration: underline;
+    z-index: 1;
+    display: none;
+}
+.navbar .dropdown p{
+    font-size: 13px;
+    cursor: pointer;
+
+}
+.navbar-profile:hover .dropdown{
+    display: block;
+}
+.navbar-scroll{
+    background-color: #141414;
+    transition: 0.3s;
+}
+@media (max-width:800px) {
+    .navbar{
+        padding: 20px 4%;
+    }
+    .navbar-left{
+        display: none;
+    }
+    .navbar img{
+        height: 25px;
+    }
+}
+@media (max-width:500px) {
+    .navbar img{
+        height: 20px;
+        gap: 10PX;
+    }
+    
+}
