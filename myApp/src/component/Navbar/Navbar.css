@@ -1,57 +1,68 @@
 .navbar{
     width: 100%;
-    padding: 20px 6%;
+    padding: 18px 6%;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     position: fixed;
     font-size: 14px;
-    color: #8b8888e7;
-    background-image: -moz-linear-gradient(180deg,rgba(0,0,0,0.8) 10%,transparent 100%);
-    z-index: 1;
-
+    color: var(--muted);
+    background-image: linear-gradient(180deg, rgba(13,11,23,0.9) 10%, transparent 100%);
+    z-index: 10;
+    transition: background-color 0.3s, box-shadow 0.3s;
 }
 .navbar-left{
     display: flex;
     align-items: center;
-    gap: 50px;
+    gap: 44px;
 }
 .navbar-left img{
-    width: 90px;
+    width: 80px;
+    height: auto;
 }
 .navbar-left ul{
     display: flex;
     list-style: none;
-    gap: 20px;
+    gap: 24px;
 }
 .navbar-left ul li{
     cursor: pointer;
-    transition: 0.3s;
+    transition: color 0.2s;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
 }
 .navbar-left ul li:first-child{
-    color:rgba(27, 27, 27, 0.808);
+    color: var(--text);
     font-weight: 600;
+    border-bottom-color: var(--accent);
 }
 .navbar-left ul li a{
     text-decoration: none;
     color: inherit;
 }
 .navbar-left ul li:hover{
-    color: rgba(27, 27, 27, 0.808);
-    font-weight: 600;
+    color: var(--text);
 }
 .navbar-right{
     display: flex;
-    gap: 20px;
+    gap: 22px;
     align-items: center;
 }
 .navbar-right .profile{
-    border-radius: 4px;
-    width: 60px;
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
     cursor: pointer;
+    border: 2px solid var(--line);
 }
 .navbar-right .icons{
-    font-size: 20px;
+    font-size: 18px;
     cursor: pointer;
+    transition: color 0.2s;
+}
+.navbar-right .icons:hover{
+    color: var(--text);
 }
 .navbar-profile{
     display: flex;
@@ -59,46 +70,49 @@
     gap: 10px;
     cursor: pointer;
     position: relative;
+    padding: 6px 0;
 }
 .navbar .dropdown{
     position: absolute;
     top: 100%;
     right: 0;
     width: max-content;
-    background: #191919;
-    padding: 15px 20px;
-    border-radius: 2px;
-    text-decoration: underline;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    padding: 14px 20px;
+    border-radius: var(--radius);
     z-index: 1;
     display: none;
 }
 .navbar .dropdown p{
     font-size: 13px;
     cursor: pointer;
-
+    color: var(--text);
+    transition: color 0.2s;
+}
+.navbar .dropdown p:hover{
+    color: var(--accent);
 }
 .navbar-profile:hover .dropdown{
     display: block;
 }
 .navbar-scroll{
-    background-color: #141414;
-    transition: 0.3s;
+    background-color: rgba(13,11,23,0.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 var(--line);
 }
 @media (max-width:800px) {
     .navbar{
-        padding: 20px 4%;
+        padding: 16px 4%;
     }
     .navbar-left{
         display: none;
     }
-    .navbar img{
-        height: 25px;
-    }
 }
 @media (max-width:500px) {
-    .navbar img{
-        height: 20px;
-        gap: 10PX;
+    .navbar-right{
+        gap: 14px;
     }
-    
 }
